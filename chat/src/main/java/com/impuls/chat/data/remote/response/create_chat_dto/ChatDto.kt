@@ -1,6 +1,5 @@
 package com.impuls.chat.data.remote.response.create_chat_dto
 
-
 import com.impuls.chat.data.remote.response.GroupDto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -15,7 +14,6 @@ data class ChatDto(
     val email: String,
     @SerialName("id")
     val id: String,
-
     @SerialName("is_open")
     val isOpen: Boolean,
     @SerialName("is_work")
@@ -31,5 +29,15 @@ data class ChatDto(
     @SerialName("phone")
     val phone: String,
     @SerialName("group")
-    val group: GroupDto
+    val group: GroupDto,
+    @SerialName("category")
+    val category: ChatCategoryDto? = null,
+    @SerialName("closed_at")
+    val closedAt: String? = null,
+    @SerialName("csat_rating")
+    val csatRating: Int? = null,
+    @SerialName("csat_comment")
+    val csatComment: String? = null,
+    @SerialName("csat_rated_at")
+    val csatRatedAt: String? = null
 )

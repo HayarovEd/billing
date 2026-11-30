@@ -184,6 +184,8 @@ private fun ChatScreen(
         }
     }
 
+    val isChatClosed = state.chat != null && !state.chat.isOpen
+
     Scaffold(
         topBar = {
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -219,20 +221,32 @@ private fun ChatScreen(
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
                     thickness = 0.5.dp
                 )
-                ChatInput(
-                    message = state.currentMessage,
-                    attachedFiles = state.attachedFiles,
-                    menuExpanded = menuExpanded,
-                    onMessageChange = { onAction(ChatScreenAction.UpdateCurrentMessage(it)) },
-                    onSend = { onAction(ChatScreenAction.SendMessage(it)) },
-                    onAttachFile = onAttachFile,
-                    onAttachImage = onAttachImage,
-                    onAttachCamera = onAttachCamera,
-                    onRemoveFile = { onAction(ChatScreenAction.RemoveFile(it)) },
-                    updateMenuExpanded = {
-                        menuExpanded = it
-                    }
-                )
+                if (isChatClosed && state.chat != null) {
+                    CsatWidget(
+                        chat = state.chat,
+                        selectedRating = state.selectedRating,
+                        commentInput = state.csatCommentInput,
+                        isSubmitting = state.isSubmittingRating,
+                        onSelectRating = { onAction(ChatScreenAction.SelectCsatRating(it)) },
+                        onCommentChange = { onAction(ChatScreenAction.UpdateCsatComment(it)) },
+                        onSubmitRating = { onAction(ChatScreenAction.SubmitCsatRating) }
+                    )
+                } else {
+                    ChatInput(
+                        message = state.currentMessage,
+                        attachedFiles = state.attachedFiles,
+                        menuExpanded = menuExpanded,
+                        onMessageChange = { onAction(ChatScreenAction.UpdateCurrentMessage(it)) },
+                        onSend = { onAction(ChatScreenAction.SendMessage(it)) },
+                        onAttachFile = onAttachFile,
+                        onAttachImage = onAttachImage,
+                        onAttachCamera = onAttachCamera,
+                        onRemoveFile = { onAction(ChatScreenAction.RemoveFile(it)) },
+                        updateMenuExpanded = {
+                            menuExpanded = it
+                        }
+                    )
+                }
             }
         }
     ) { paddingValues ->

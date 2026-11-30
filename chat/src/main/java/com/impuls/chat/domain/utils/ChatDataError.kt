@@ -10,6 +10,8 @@ sealed interface ChatDataError : RootError {
         SERVER_ERROR,
         BAD_REQUEST,
         NOT_FOUND,
+        CONFLICT,
+        TOO_MANY_REQUESTS,
         REQUEST_TIMEOUT,
         DOWNLOAD_FILE_ERROR,
         UNKNOWN
@@ -23,11 +25,4 @@ sealed interface ChatDataError : RootError {
         WRITE_ERROR,
         READ_ERROR,
     }
-
-    /*enum class CridentialError: DataError {
-        EMAIL_BLANK,
-        EMAIL_NOT_VALID,
-        PASSWORD_BLANK,
-        NAME_BLANK,
-    }*/
 }

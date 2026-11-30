@@ -1,6 +1,5 @@
 package com.impuls.chat.data.handler
 
-
 import android.util.Log
 import com.impuls.chat.data.remote.ErrorDto
 import com.impuls.chat.domain.utils.ChatDataError
@@ -27,36 +26,22 @@ internal suspend fun <D> handleResponse(
         } else {
             Log.e("TAG", "Server returned error: ${response.status.value}")
             when (response.status.value) {
-                400 -> {
-                    val errorMessage = runCatching {
-                        val dto = response.body<ErrorDto>()
-                        dto.message ?: dto.error ?: dto.detail
-                    }.getOrNull()
-                    if (!errorMessage.isNullOrBlank()) {
-                        ResultWork.Error(ChatDataError.CustomErrorChat(errorMessage))
-                    } else {
-                        ResultWork.Error(ChatDataError.Network.BAD_REQUEST)
-                    }
-                }
+                400 -> parseBadRequest(response)
                 401 -> ResultWork.Error(ChatDataError.Network.UNAUTHORIZED)
+                404 -> ResultWork.Error(ChatDataError.Network.NOT_FOUND)
+                409 -> ResultWork.Error(ChatDataError.Network.CONFLICT)
+                429 -> ResultWork.Error(ChatDataError.Network.TOO_MANY_REQUESTS)
                 else -> ResultWork.Error(ChatDataError.Network.UNKNOWN)
             }
         }
     } catch (e: ClientRequestException) {
         Log.e("TAG", "ClientRequestException: ${e.response.status.value}", e)
         when (e.response.status.value) {
-            400 -> {
-                val errorMessage = runCatching {
-                    val dto = e.response.body<ErrorDto>()
-                    dto.message ?: dto.error ?: dto.detail
-                }.getOrNull()
-                if (!errorMessage.isNullOrBlank()) {
-                    ResultWork.Error(ChatDataError.CustomErrorChat(errorMessage))
-                } else {
-                    ResultWork.Error(ChatDataError.Network.BAD_REQUEST)
-                }
-            }
+            400 -> parseBadRequest(e.response)
             401 -> ResultWork.Error(ChatDataError.Network.UNAUTHORIZED)
+            404 -> ResultWork.Error(ChatDataError.Network.NOT_FOUND)
+            409 -> ResultWork.Error(ChatDataError.Network.CONFLICT)
+            429 -> ResultWork.Error(ChatDataError.Network.TOO_MANY_REQUESTS)
             else -> ResultWork.Error(ChatDataError.Network.UNKNOWN)
         }
     } catch (e: ClosedByteChannelException) {
@@ -80,5 +65,17 @@ internal suspend fun <D> handleResponse(
     } catch (e: Exception) {
         Log.e("TAG", "General Exception in handleResponse", e)
         ResultWork.Error(ChatDataError.Network.UNKNOWN)
+    }
+}
+
+private suspend fun <D> parseBadRequest(response: HttpResponse): ResultWork<D, ChatDataError> {
+    val errorMessage = runCatching {
+        val dto = response.body<ErrorDto>()
+        dto.message ?: dto.error ?: dto.detail
+    }.getOrNull()
+    return if (!errorMessage.isNullOrBlank()) {
+        ResultWork.Error(ChatDataError.CustomErrorChat(errorMessage))
+    } else {
+        ResultWork.Error(ChatDataError.Network.BAD_REQUEST)
     }
 }

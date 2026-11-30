@@ -23,4 +23,7 @@ sealed interface ChatScreenAction {
     ) : ChatScreenAction
     data class RetrySendMessage(val messageId: String) : ChatScreenAction
     data class DeleteTmpMessage(val messageId: String) : ChatScreenAction
+    data class SelectCsatRating(val rating: Int) : ChatScreenAction
+    data class UpdateCsatComment(val comment: String) : ChatScreenAction
+    object SubmitCsatRating : ChatScreenAction
 }

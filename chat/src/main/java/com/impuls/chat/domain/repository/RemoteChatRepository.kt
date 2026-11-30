@@ -52,6 +52,13 @@ interface RemoteChatRepository {
         chatId: String
     ): ResultWork<Unit, ChatDataError>
 
+    suspend fun rateChat(
+        accessToken: String = "",
+        chatId: String,
+        rating: Int,
+        comment: String? = null
+    ): ResultWork<Chat, ChatDataError>
+
     suspend fun getChatById(accessToken: String = "", chatId: String): ResultWork<Chat, ChatDataError>
     suspend fun markMessageAsRead(
         accessToken: String = "",

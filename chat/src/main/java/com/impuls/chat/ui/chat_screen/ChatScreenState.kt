@@ -15,6 +15,9 @@ data class ChatScreenState(
     val selectedFile: MessageFile? = null,
     val attachedFiles: List<Uri> = emptyList(),
     val progressDownload: String = "",
+    val selectedRating: Int = 0,
+    val csatCommentInput: String = "",
+    val isSubmittingRating: Boolean = false,
 ) {
     val tmpMessage: TmpMessage? get() = tmpMessages.lastOrNull()
 

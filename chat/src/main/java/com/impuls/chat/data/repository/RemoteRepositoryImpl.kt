@@ -4,6 +4,7 @@ import android.util.Log
 import com.impuls.chat.data.handler.handleResponse
 import com.impuls.chat.data.mapper.convertToChat
 import com.impuls.chat.data.mapper.convertToGroup
+import com.impuls.chat.data.remote.request.ChatRateRequest
 import com.impuls.chat.data.remote.request.CreateChatRequest
 import com.impuls.chat.data.remote.request.LoginFromAppRequest
 import com.impuls.chat.data.remote.request.MessageRequest
@@ -283,6 +284,36 @@ internal class RemoteRepositoryImpl(
                     }
                 },
                 data = {}
+            )
+        }
+    }
+
+    override suspend fun rateChat(
+        accessToken: String,
+        chatId: String,
+        rating: Int,
+        comment: String?
+    ): ResultWork<Chat, ChatDataError> {
+        val token = getToken(accessToken)
+        return withContext(Dispatchers.IO) {
+            handleResponse(
+                request = {
+                    client.post("${BASE_CHAT_URL}chats/$chatId/rate") {
+                        contentType(ContentType.Application.Json)
+                        if (token.isNotEmpty()) {
+                            bearerAuth(token)
+                        }
+                        setBody(
+                            ChatRateRequest(
+                                rating = rating,
+                                comment = comment
+                            )
+                        )
+                    }
+                },
+                data = {
+                    it.body<ChatDto>().convertToChat()
+                }
             )
         }
     }

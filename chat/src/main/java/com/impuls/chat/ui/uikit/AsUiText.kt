@@ -6,7 +6,6 @@ import com.impuls.chat.domain.utils.ChatDataError
 import com.impuls.chat.domain.utils.ResultWork
 import com.impuls.chat.ui.main_screen.MessageErrorEvent
 
-
 internal fun ChatDataError.asUiText(): UiText {
     return when (this) {
 
@@ -22,12 +21,9 @@ internal fun ChatDataError.asUiText(): UiText {
             R.string.unknown_error
         )
 
-
         ChatDataError.Network.UNAUTHORIZED -> StringResource(
             R.string.error_autorization
         )
-
-
 
         ChatDataError.Network.BAD_REQUEST -> {
             StringResource(
@@ -46,17 +42,33 @@ internal fun ChatDataError.asUiText(): UiText {
                 R.string.not_found
             )
         }
+
+        ChatDataError.Network.CONFLICT -> {
+            StringResource(
+                R.string.already_rated
+            )
+        }
+
+        ChatDataError.Network.TOO_MANY_REQUESTS -> {
+            StringResource(
+                R.string.too_many_requests
+            )
+        }
+
         ChatDataError.WebSocketErrorChat.NOT_CONNECT -> {
             StringResource(
                 R.string.lost_connect
             )
         }
+
         is ChatDataError.CustomErrorChat -> DynamicString(message)
+
         ChatDataError.FileErrorChat.WRITE_ERROR -> {
             StringResource(
                 R.string.write_file_error
             )
         }
+
         ChatDataError.FileErrorChat.READ_ERROR -> {
             StringResource(
                 R.string.read_file_error
@@ -74,7 +86,6 @@ internal fun ChatDataError.asUiText(): UiText {
 internal fun ResultWork.Error<*, ChatDataError>.asErrorUiText(): UiText {
     return error.asUiText()
 }
-
 
 internal fun MessageErrorEvent.asText(): UiText {
     return when (this) {
@@ -100,4 +111,3 @@ internal fun MessageErrorEvent.asText(): UiText {
         }
     }
 }
-

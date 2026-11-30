@@ -152,6 +152,22 @@ class ChatScreenViewModel(
                 is ChatScreenAction.DeleteTmpMessage -> {
                     deleteTmpMessage(action.messageId)
                 }
+
+                is ChatScreenAction.SelectCsatRating -> {
+                    _state.update { it.copy(selectedRating = action.rating) }
+                }
+
+                is ChatScreenAction.UpdateCsatComment -> {
+                    if (action.comment.length <= 2000) {
+                        _state.update { it.copy(csatCommentInput = action.comment) }
+                    }
+                }
+
+                ChatScreenAction.SubmitCsatRating -> {
+                    withAuth { token ->
+                        submitCsatRating(token)
+                    }
+                }
             }
         }
     }
@@ -318,28 +334,40 @@ class ChatScreenViewModel(
     }
 
     private fun handleChatUpdate(data: WebSocketChatMessage.UpdateChatMessage) {
-    //    var newMsgs = listOf<Message>()
         _state.update { state ->
             val mergeResult = state.chat?.let { existingChat ->
                 Utils.mergeChatUpdates(existingChat, data.chat)
             } ?: (data.chat to emptyList())
-
-                //   newMsgs = mergeResult.second
 
             state.copy(
                 tmpMessages = state.tmpMessages.filter { it.statusMessage == StatusMessage.ERROR_SEND },
                 chat = mergeResult.first
             )
         }
+    }
 
-       /* newMsgs.forEach { message ->
-            notificationRepository.showNotification(
-                title = data.chat.group.name,
-                message = message.text,
-                chatId = data.chat.id,
-                data = mapOf("chatId" to data.chat.id)
-            )
-        }*/
+    private suspend fun submitCsatRating(accessToken: String) {
+        val rating = _state.value.selectedRating
+        if (rating !in 1..5) return
+        val comment = _state.value.csatCommentInput.ifBlank { null }
+
+        _state.update { it.copy(isSubmittingRating = true) }
+        when (val result = remoteRepository.rateChat(
+            accessToken = accessToken,
+            chatId = routeData.chatId,
+            rating = rating,
+            comment = comment
+        )) {
+            is ResultWork.Error -> {
+                Log.e("ChatScreenVM", "rateChat error: ${result.error}")
+                eventChannel.send(OnMessage(result.error.asUiText()))
+            }
+
+            is ResultWork.Success -> {
+                _state.update { it.copy(chat = result.data) }
+            }
+        }
+        _state.update { it.copy(isSubmittingRating = false) }
     }
 
     private suspend fun markMessageAsRead(
@@ -420,7 +448,6 @@ class ChatScreenViewModel(
             is ResultWork.Success -> {}
         }
     }
-
 
     override fun onCleared() {
         super.onCleared()
