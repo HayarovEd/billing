@@ -2,7 +2,6 @@ package com.impuls.chat.domain.model
 
 import kotlinx.datetime.LocalDateTime
 
-
 data class Chat(
     val connections: List<Connection>,
     val createdDate: LocalDateTime,
@@ -16,4 +15,9 @@ data class Chat(
     val group: Group,
     val isActive: Boolean,
     val unreadMessagesCount: Int,
+    val category: ChatCategory? = null,
+    val closedAt: LocalDateTime? = null,
+    val csatRating: Int? = null,
+    val csatComment: String? = null,
+    val csatRatedAt: LocalDateTime? = null,
 )

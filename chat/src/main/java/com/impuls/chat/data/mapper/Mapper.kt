@@ -1,6 +1,7 @@
 package com.impuls.chat.data.mapper
 
 import com.impuls.chat.data.remote.response.GroupDto
+import com.impuls.chat.data.remote.response.create_chat_dto.ChatCategoryDto
 import com.impuls.chat.data.remote.response.create_chat_dto.ChatDto
 import com.impuls.chat.data.remote.response.create_chat_dto.ConnectionDto
 import com.impuls.chat.data.remote.response.create_chat_dto.FileDto
@@ -8,13 +9,14 @@ import com.impuls.chat.data.remote.response.create_chat_dto.MessageDto
 import com.impuls.chat.data.remote.response.create_chat_dto.RoleDto
 import com.impuls.chat.data.remote.response.create_chat_dto.UserDto
 import com.impuls.chat.domain.model.Chat
+import com.impuls.chat.domain.model.ChatCategory
 import com.impuls.chat.domain.model.Connection
-import com.impuls.chat.domain.model.Message
-import com.impuls.chat.domain.model.Role
-import com.impuls.chat.domain.model.StatusMessage
 import com.impuls.chat.domain.model.Group
+import com.impuls.chat.domain.model.Message
 import com.impuls.chat.domain.model.MessageFile
 import com.impuls.chat.domain.model.MimeTypes.convertToMimeType
+import com.impuls.chat.domain.model.Role
+import com.impuls.chat.domain.model.StatusMessage
 import com.impuls.chat.domain.model.User
 import com.impuls.chat.domain.utils.Utils
 
@@ -49,7 +51,7 @@ fun MessageDto.convertToMessage(): Message {
         id = this.id,
         isSupport = this.isSupport,
         text = this.text,
-        statusMessage = if (this.isRead) StatusMessage.READED else  StatusMessage.DELIVERED,
+        statusMessage = if (this.isRead) StatusMessage.READED else StatusMessage.DELIVERED,
         files = this.files.map { it.convertToFile() }
     )
 }
@@ -63,6 +65,15 @@ fun ConnectionDto.convertToConnection(): Connection {
             this.start
         ),
         user = this.user?.convertToUser()
+    )
+}
+
+fun ChatCategoryDto.convertToChatCategory(): ChatCategory {
+    return ChatCategory(
+        id = this.id,
+        name = this.name,
+        isActive = this.isActive,
+        sortOrder = this.sortOrder
     )
 }
 
@@ -83,7 +94,12 @@ fun ChatDto.convertToChat(): Chat {
             operId = this.group.operId
         ),
         isActive = this.isActive,
-        unreadMessagesCount = this.unreadMessagesCount
+        unreadMessagesCount = this.unreadMessagesCount,
+        category = this.category?.convertToChatCategory(),
+        closedAt = this.closedAt?.let { Utils.convertToLocalDateTime(it) },
+        csatRating = this.csatRating,
+        csatComment = this.csatComment,
+        csatRatedAt = this.csatRatedAt?.let { Utils.convertToLocalDateTime(it) }
     )
 }
 

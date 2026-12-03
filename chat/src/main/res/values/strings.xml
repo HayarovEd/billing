@@ -38,6 +38,8 @@
     <string name="read_file_error">Ошибка чтения файла</string>
     <string name="download_file_error">Ошибка загрузки файла</string>
     <string name="unread_messages">Непрочитанные сообщения</string>
+    <string name="already_rated">Чат уже был оценён</string>
+    <string name="too_many_requests">Слишком много запросов. Попробуйте позже</string>
     <string-array name="month">
         <item>января</item>
         <item>февраля</item>
