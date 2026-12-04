@@ -39,6 +39,7 @@ class MainScreenViewModel(
             login = routeData.login,
             email = routeData.email,
             operId = routeData.operId,
+            phone = routeData.phone
         )
     )
     val state = _state

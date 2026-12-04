@@ -142,13 +142,14 @@ fun NavController(
                         )
                     )
                 },
-                onNavigateToMainChat = { name, login, email, groupName ->
+                onNavigateToMainChat = { name, login, email, groupName, phone ->
                     navController.navigate(
                         NavigationChatRoute.MainRoute(
                             name = name,
                             login = login,
                             email = email,
                             operId = groupName,
+                            phone = phone
                         )
                     )
                 },

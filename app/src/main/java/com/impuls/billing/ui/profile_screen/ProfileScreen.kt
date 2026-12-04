@@ -62,7 +62,7 @@ fun ProfileScreenRoot(
     onNavigateToSettings: (Long) -> Unit,
     onNavigateToBlocking: (Long) -> Unit,
     onClickPromisePayment: (Long) -> Unit,
-    onNavigateToMainChat: (String, String, String, Long) -> Unit,
+    onNavigateToMainChat: (String, String, String, Long, String) -> Unit,
     onNavigateToChat: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -143,6 +143,7 @@ private fun ProfileScreenScreen(
         login: String,
         password: String,
         operId: Long,
+        phone: String
     ) -> Unit
 ) {
 
@@ -186,6 +187,7 @@ private fun ProfileScreenScreen(
                                 acc.account.login,
                                 acc.account.password,
                                 acc.agreements.first().operId,
+                                acc.account.mobile.drop(1)
                             )
                         }
                     }
@@ -394,7 +396,7 @@ private fun Preview() {
             updateVisibilityDialog = {},
             onNavigateToBlocking = {},
             onClickPromisePayment = {},
-            onNavigateToMainChat = { _, _, _, _ -> },
+            onNavigateToMainChat = { _, _, _, _, _ -> },
         )
     }
 }
@@ -518,7 +520,7 @@ private fun Preview1() {
             updateVisibilityDialog = {},
             onNavigateToBlocking = {},
             onClickPromisePayment = {},
-            onNavigateToMainChat = { _, _, _, _,-> },
+            onNavigateToMainChat = { _, _, _, _, _ -> },
         )
     }
 }
@@ -621,7 +623,7 @@ private fun Preview1_1() {
             updateVisibilityDialog = {},
             onNavigateToBlocking = {},
             onClickPromisePayment = {},
-            onNavigateToMainChat = { _, _, _, _ -> },
+            onNavigateToMainChat = { _, _, _, _, _ -> },
         )
     }
 }
@@ -648,7 +650,7 @@ private fun Preview2() {
             updateVisibilityDialog = {},
             onNavigateToBlocking = {},
             onClickPromisePayment = {},
-            onNavigateToMainChat = { _, _, _, _ -> },
+            onNavigateToMainChat = { _, _, _, _, _ -> },
         )
     }
 }
