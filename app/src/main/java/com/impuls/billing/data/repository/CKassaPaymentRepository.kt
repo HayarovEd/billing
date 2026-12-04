@@ -41,6 +41,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.impuls.billing.BuildConfig
 
 class CKassaPaymentRepository(
     private val client: HttpClient,
@@ -67,9 +68,7 @@ class CKassaPaymentRepository(
     ): ResultWork<ImageData, DataError> {
         return withContext(Dispatchers.IO) {
             handleResponse(request = {
-                client.get("https://cabinet.ckassa.ru/payframe/api/personalization?category=$category&service=$service") {
-                    contentType(ContentType.Application.Json)
-                }
+                client.get("${BuildConfig.CKASSA_PERSONALIZATION_URL}?category=$category&service=$service")
             }) {
                 it.call.body<ImageDataResponse>().convertToImageData()
             }
