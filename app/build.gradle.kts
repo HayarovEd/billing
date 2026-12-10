@@ -38,7 +38,13 @@ val vName = "1.005"
 
 android {
     namespace = appId
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
+
+
 
     defaultConfig {
         applicationId = appId
