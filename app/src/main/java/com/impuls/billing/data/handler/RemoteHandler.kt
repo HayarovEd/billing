@@ -9,7 +9,6 @@ import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.client.plugins.ServerResponseException
 import io.ktor.client.statement.HttpResponse
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 import io.ktor.serialization.JsonConvertException
 import io.ktor.util.network.UnresolvedAddressException
@@ -25,12 +24,9 @@ suspend fun <D> handleResponse(
 ): ResultWork<D, DataError> {
     return try {
         val response = request()
-        val txt = response.bodyAsText()
         if (response.status.isSuccess()) {
-            println(txt)
             ResultWork.Success(data(response))
         } else {
-            println(txt)
             response.toErrorResult()
         }
     } catch (e: ClientRequestException) {

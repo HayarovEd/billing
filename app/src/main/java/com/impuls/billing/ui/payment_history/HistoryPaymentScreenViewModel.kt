@@ -156,7 +156,6 @@ class HistoryPaymentScreenViewModel(
                 }
 
                 is ResultWork.Success -> {
-                    println(result.data)
                     _state.value.copy(
                         historyDebits = result.data,
                     )

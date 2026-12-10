@@ -3,6 +3,7 @@ package com.impuls.billing.data.handler
 
 import com.impuls.billing.domain.utils.DataError
 import com.impuls.billing.domain.utils.ResultWork
+import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
@@ -12,7 +13,7 @@ suspend fun <D> handleWrite(data: suspend () -> D): ResultWork<D, DataError.Data
         ResultWork.Success(data())
 
     }  catch (e: Exception) {
-        e.printStackTrace()
+        Log.e("DataStoreHandler", "Failed to write data", e)
         ResultWork.Error(DataError.DataStore.ERROR_WRITE_DATA)
     }
 }
@@ -36,7 +37,7 @@ suspend fun <D> handleRead(data: suspend () -> D): ResultWork<D, DataError.DataS
         ResultWork.Success(data())
 
     }  catch (e: Exception) {
-        e.printStackTrace()
+        Log.e("DataStoreHandler", "Failed to read data", e)
         ResultWork.Error(DataError.DataStore.ERROR_READ_DATA)
     }
 }

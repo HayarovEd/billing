@@ -1,6 +1,7 @@
 package com.impuls.chat.domain.utils
 
 import android.util.Base64
+import android.util.Log
 import com.impuls.chat.domain.model.UserData
 import org.json.JSONObject
 
@@ -20,7 +21,7 @@ internal object JwtRepository {
                 email = jsonObject.getString("email")
             )
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e("JwtRepository", "Failed to decode JWT", e)
             null
         }
     }

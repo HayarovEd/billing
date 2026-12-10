@@ -1,7 +1,6 @@
 package com.impuls.billing.ui.profile_screen
 
 import android.app.Activity
-import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -83,7 +82,6 @@ fun ProfileScreenRoot(
             }
 
             is ProfileScreenEvent.NavigateChat -> {
-                Log.e("Test FCM", "NavigateChat: ${event.chatId}")
                 onNavigateToChat(
                     event.chatId,
                 )

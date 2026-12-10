@@ -1,5 +1,6 @@
 package com.impuls.chat.domain.repository
 
+import android.util.Log
 import com.impuls.chat.domain.model.DownloadType
 import com.impuls.chat.domain.model.DownloadTypeFromUseCase
 import com.impuls.chat.domain.utils.ChatDataError
@@ -53,7 +54,7 @@ class DownloadAnsSaveUseCase(
                 }
             }
         }.catch { error ->
-            error.printStackTrace()
+            Log.e("DownloadAnsSaveUseCase", "Failed to download and save file", error)
             emit(DownloadTypeFromUseCase.Failed(error = ChatDataError.Network.UNKNOWN))
         }
     }

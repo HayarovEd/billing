@@ -36,7 +36,6 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsChannel
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
@@ -189,8 +188,6 @@ internal class RemoteRepositoryImpl(
                     }
                 },
                 data = {
-                    val rs = it.bodyAsText()
-                    print(rs)
                     it.body<List<ChatDto>>().map { ct ->
                         ct.convertToChat()
                     }
@@ -245,7 +242,6 @@ internal class RemoteRepositoryImpl(
                             // 2. Файлы
                             files?.forEach { file ->
                                 val fileBytes = file.readBytes()
-                                Log.d("RemoteRepositoryImpl", "sendMessage file: ${file.name}, size: ${fileBytes.size}")
 
                                 val mimeType = getMimeTypeExtended(file)
                                     .substringBefore(";")
@@ -353,7 +349,7 @@ internal class RemoteRepositoryImpl(
 
             send(DownloadType.Finished(byteArray = bytesChannel.toByteArray()))
         }.catch { error ->
-            error.printStackTrace()
+            Log.e("RemoteRepositoryImpl", "Failed to download file", error)
             emit(DownloadType.Failed(error = ChatDataError.Network.DOWNLOAD_FILE_ERROR))
         }
     }
@@ -387,8 +383,6 @@ internal class RemoteRepositoryImpl(
     }
 
     private suspend fun extractRefreshTokenFromResponse(response: HttpResponse): String? {
-        val a = response.bodyAsText()
-        println(a)
         return response.setCookie()
             .find { it.name.equals("refreshToken", ignoreCase = true) }
             ?.value
