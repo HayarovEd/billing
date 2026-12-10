@@ -2,8 +2,8 @@ package com.impuls.billing
 
 import android.app.Application
 import androidx.work.Configuration
-import com.edurda77.download_install.model.UpdateConfig
-import com.edurda77.download_install.refresher.Refresher
+import com.kvadroks.download_install.model.UpdateConfig
+import com.kvadroks.download_install.refresher.Refresher
 import com.impuls.billing.di.baseModule
 import com.impuls.billing.di.downloadUpdateModule
 import com.impuls.billing.di.repoModule

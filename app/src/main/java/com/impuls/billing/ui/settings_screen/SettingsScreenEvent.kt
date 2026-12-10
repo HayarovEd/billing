@@ -1,6 +1,6 @@
 package com.impuls.billing.ui.settings_screen
 
-import com.edurda77.download_install.utils.UiResultText
+import com.kvadroks.download_install.utils.UiResultText
 import com.impuls.billing.ui.uikit.UiText
 
 sealed interface SettingsScreenEvent {

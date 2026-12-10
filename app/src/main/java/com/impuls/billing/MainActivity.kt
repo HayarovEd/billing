@@ -13,8 +13,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.edurda77.download_install.model.UpdateConfig
-import com.edurda77.download_install.refresher.Refresher
+import com.kvadroks.download_install.model.UpdateConfig
+import com.kvadroks.download_install.refresher.Refresher
 import com.impuls.billing.ui.navigation.NavController
 import com.impuls.billing.ui.theme.BillingTheme
 import org.koin.android.ext.android.inject

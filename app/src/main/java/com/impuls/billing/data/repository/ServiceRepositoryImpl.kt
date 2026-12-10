@@ -1,7 +1,7 @@
 package com.impuls.billing.data.repository
 
 import android.app.Application
-import com.edurda77.download_install.utils.getCurrentAppVersionName
+import com.kvadroks.download_install.utils.getCurrentAppVersionName
 import com.impuls.billing.domain.repository.ServiceRepository
 
 
