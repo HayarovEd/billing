@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.download_install"
+    namespace = "com.kvadroks.download_install"
     compileSdk = 37
 
     defaultConfig {

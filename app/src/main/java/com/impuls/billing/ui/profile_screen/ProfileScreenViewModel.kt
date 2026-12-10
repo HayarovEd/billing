@@ -350,7 +350,7 @@ class ProfileScreenViewModel(
         token: String,
         code: String
     ) {
-        state.value.phoneRet?.let {
+        state.value.emailRet?.let {
             viewModelScope.launch {
                 when (val result = accountRepository.confirmValidateClientEmail(
                     token = token,
