@@ -26,6 +26,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -352,22 +353,17 @@ class SettingsScreenViewModel(
         navigate: () -> Unit
     ) {
         viewModelScope.launch {
-            dataStoreRepository.getBearer().collect { token ->
-                if (token != null) {
-                    val expired = jwtRepository.decodeJwt(token)?.expired
-                    expired?.let { exp ->
-                        if (exp < Clock.System.now().epochSeconds) {
-                            dataStoreRepository.removeBearer()
-                            navigate()
-                        } else {
-                            action(token)
-                        }
-                    }
+            val token = dataStoreRepository.getBearer().first()
+            if (token != null) {
+                val expired = jwtRepository.decodeJwt(token)?.expired
+                if (expired != null && expired < Clock.System.now().epochSeconds) {
+                    dataStoreRepository.removeBearer()
+                    navigate()
                 } else {
-                    viewModelScope.launch {
-                        navigate()
-                    }
+                    action(token)
                 }
+            } else {
+                navigate()
             }
         }
     }
