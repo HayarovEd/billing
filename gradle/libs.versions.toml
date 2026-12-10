@@ -21,7 +21,7 @@ media3 = "1.5.1"
 mockk = "1.13.12"
 kotlinxCoroutinesTest = "1.10.1"
 ktorClientMock = "3.6.0"
-downloadInstall = "1.1.0"
+downloadInstall = "1.2.0"
 
 appcompat = "1.7.1"
 workRuntimeKtx = "2.11.2"
@@ -84,7 +84,7 @@ material = { group = "com.google.android.material", name = "material", version.r
 pdfviewer-compose = { module = "com.github.bhuvaneshw.pdfviewer:compose", version.ref = "composeVersion" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
 play-services-base = { group = "com.google.android.gms", name = "play-services-base", version.ref = "playServicesBase" }
-download-install = { module = "com.github.HayarovEd:download_install", version.ref = "downloadInstall" }
+download-install = { module = "com.github.ImpulsPerm:download_install", version.ref = "downloadInstall" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
