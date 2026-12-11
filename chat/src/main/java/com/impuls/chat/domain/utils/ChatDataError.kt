@@ -19,6 +19,7 @@ sealed interface ChatDataError : RootError {
 
     enum class WebSocketErrorChat : ChatDataError {
         NOT_CONNECT,
+        FORBIDDEN,
     }
 
     enum class FileErrorChat : ChatDataError {

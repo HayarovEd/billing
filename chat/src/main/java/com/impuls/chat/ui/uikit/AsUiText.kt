@@ -61,6 +61,12 @@ internal fun ChatDataError.asUiText(): UiText {
             )
         }
 
+        ChatDataError.WebSocketErrorChat.FORBIDDEN -> {
+            StringResource(
+                R.string.chat_access_denied
+            )
+        }
+
         is ChatDataError.CustomErrorChat -> DynamicString(message)
 
         ChatDataError.FileErrorChat.WRITE_ERROR -> {
