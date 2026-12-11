@@ -38,6 +38,7 @@ class PaymentScreenViewModel(
     private val _state = MutableStateFlow(
         PaymentScreenState(
             number = savedStateHandle.toRoute<NavigationRoute.PaymentRoute>().number,
+            paymentPhone = savedStateHandle.toRoute<NavigationRoute.PaymentRoute>().phone
         )
     )
     val state = _state
@@ -197,14 +198,10 @@ class PaymentScreenViewModel(
                 }
 
                 TypePayment.SBER_PAY -> {
-                    if (state.value.paymentPhone.isBlank()) {
-                        _state.value.copy(
-                            paymentScreenType = PaymentScreenType.ENTER_PHONE,
-                        )
-                            .updateState()
-                    } else {
-                        sendPush()
-                    }
+                    _state.value.copy(
+                        paymentScreenType = PaymentScreenType.ENTER_PHONE,
+                    )
+                        .updateState()
                 }
 
                 TypePayment.SBP -> {

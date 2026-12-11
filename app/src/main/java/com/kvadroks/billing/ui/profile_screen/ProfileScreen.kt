@@ -54,7 +54,7 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun ProfileScreenRoot(
     viewModel: ProfileScreenViewModel = koinViewModel(),
-    onNavigateToPayment: (String, Long) -> Unit,
+    onNavigateToPayment: (String, Long, String) -> Unit,
     onNavigateToLogin: () -> Unit,
     onNavigateToMore: (Long) -> Unit,
     onClickPaymentHistory: (Long, Long, Long) -> Unit,
@@ -122,7 +122,6 @@ fun ProfileScreenRoot(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ProfileScreenScreen(
     modifier: Modifier = Modifier,
@@ -130,7 +129,7 @@ private fun ProfileScreenScreen(
     snakeBarHostState: SnackbarHostState,
     isVisibleDialog: Boolean,
     updateVisibilityDialog: (Boolean) -> Unit,
-    onNavigateToPayment: (String, Long) -> Unit,
+    onNavigateToPayment: (String, Long, String) -> Unit,
     onExitFromApp: () -> Unit,
     onClickPaymentHistory: (Long, Long, Long) -> Unit,
     onNavigateToSettings: (Long) -> Unit,
@@ -252,7 +251,7 @@ private fun ProfileScreenScreen(
                                 AgreementCardFL(
                                     agreement = agrm,
                                     onClickPayment = {
-                                        onNavigateToPayment(agrm.code, agrm.operId)
+                                        onNavigateToPayment(agrm.code, agrm.operId, acc.account.mobile.drop(1))
                                     },
                                     onClickPaymentHistory = {
                                         if (state.vGroups.isNotEmpty()) {
@@ -273,7 +272,7 @@ private fun ProfileScreenScreen(
                                             onNavigateToBlocking(it.vgId)
                                         },
                                         onClickPayment = {
-                                            onNavigateToPayment(agrm.code, agrm.operId)
+                                            onNavigateToPayment(agrm.code, agrm.operId, acc.account.mobile.drop(1))
                                         }
                                     )
                                 }
@@ -387,7 +386,7 @@ private fun Preview() {
             ),
             snakeBarHostState = snackBarState,
             onNavigateToSettings = { _ -> },
-            onNavigateToPayment = { _, _ -> },
+            onNavigateToPayment = { _, _, _ -> },
             onExitFromApp = {},
             onClickPaymentHistory = { _, _, _ -> },
             isVisibleDialog = false,
@@ -511,7 +510,7 @@ private fun Preview1() {
             ),
             snakeBarHostState = snackBarState,
             onNavigateToSettings = { _ -> },
-            onNavigateToPayment = { _, _ -> },
+            onNavigateToPayment = { _, _ , _-> },
             onExitFromApp = {},
             onClickPaymentHistory = { _, _, _ -> },
             isVisibleDialog = false,
@@ -614,7 +613,7 @@ private fun Preview1_1() {
             ),
             snakeBarHostState = snackBarState,
             onNavigateToSettings = { _ -> },
-            onNavigateToPayment = { _, _ -> },
+            onNavigateToPayment = { _, _, _ -> },
             onExitFromApp = {},
             onClickPaymentHistory = { _, _, _ -> },
             isVisibleDialog = false,
@@ -641,7 +640,7 @@ private fun Preview2() {
             ),
             snakeBarHostState = snackBarState,
             onNavigateToSettings = { _ -> },
-            onNavigateToPayment = { _, _ -> },
+            onNavigateToPayment = { _, _, _ -> },
             onExitFromApp = {},
             onClickPaymentHistory = { _, _, _ -> },
             isVisibleDialog = true,

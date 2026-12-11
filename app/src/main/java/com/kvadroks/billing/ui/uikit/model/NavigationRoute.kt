@@ -16,6 +16,7 @@ sealed class NavigationRoute {
     data class PaymentRoute(
         val number: String,
         val operId: Long,
+        val phone: String,
     ) : NavigationRoute()
 
     @Serializable

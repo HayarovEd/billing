@@ -94,11 +94,12 @@ fun NavController(
             )
         ) {
             ProfileScreenRoot(
-                onNavigateToPayment = { number, operId ->
+                onNavigateToPayment = { number, operId, phone ->
                     navController.navigate(
                         NavigationRoute.PaymentRoute(
                             number = number,
-                            operId = operId
+                            operId = operId,
+                            phone = phone
                         )
                     )
                 },
