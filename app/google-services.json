@@ -9,7 +9,64 @@
       "client_info": {
         "mobilesdk_app_id": "1:895266387008:android:91d670e7d8ef949beadba5",
         "android_client_info": {
-          "package_name": "com.impuls.billing"
+          "package_name": "com.kvadroks.billing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEctlKKJbaKmjheRsRUeYvCbG8dAgL2Ck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895266387008:android:c3680ee893dcbe9feadba5",
+        "android_client_info": {
+          "package_name": "com.impuls.chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEctlKKJbaKmjheRsRUeYvCbG8dAgL2Ck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895266387008:android:6c71b7457dfb8697eadba5",
+        "android_client_info": {
+          "package_name": "com.kvadroks.billing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEctlKKJbaKmjheRsRUeYvCbG8dAgL2Ck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895266387008:android:3b85cf3fd6976b55eadba5",
+        "android_client_info": {
+          "package_name": "com.kvadroks.chat"
         }
       },
       "oauth_client": [],

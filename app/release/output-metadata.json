@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.impuls.billing",
+  "applicationId": "com.kvadroks.billing",
   "variantName": "release",
   "elements": [
     {

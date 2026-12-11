@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.impuls.chat"
+    namespace = "com.kvadroks.chat"
     compileSdk = 37
 
     defaultConfig {
