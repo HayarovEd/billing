@@ -20,6 +20,7 @@
     <string name="bad_request">Неверный запрос</string>
     <string name="request_timeout">Превышен интервал ожидания</string>
     <string name="lost_connect">Восстанавливаем соединение</string>
+    <string name="chat_access_denied">Нет доступа к чату</string>
     <string name="write_message">Укажите проблему</string>
     <string name="wrong_email">Неверный email</string>
     <string name="phone_is_empty">Укажите телефон</string>

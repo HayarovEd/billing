@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name=".BillingApp"
+        android:name="com.kvadroks.billing.BillingApp"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -17,7 +17,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Billing">
         <activity
-            android:name=".MainActivity"
+            android:name="com.kvadroks.billing.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:launchMode="singleTop"

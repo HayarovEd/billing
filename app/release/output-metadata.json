@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.impuls.billing",
+  "applicationId": "com.kvadroks.billing",
   "variantName": "release",
   "elements": [
     {
@@ -12,8 +12,8 @@
       "filters": [],
       "attributes": [],
       "versionCode": 1,
-      "versionName": "0.004",
-      "outputFile": "Billing_0.004-release.apk"
+      "versionName": "1.006",
+      "outputFile": "Billing_1.006-release.apk"
     }
   ],
   "elementType": "File",
@@ -22,14 +22,14 @@
       "minApi": 28,
       "maxApi": 30,
       "baselineProfiles": [
-        "baselineProfiles/1/Billing_0.004-release.dm"
+        "baselineProfiles/1/Billing_1.006-release.dm"
       ]
     },
     {
       "minApi": 31,
       "maxApi": 2147483647,
       "baselineProfiles": [
-        "baselineProfiles/0/Billing_0.004-release.dm"
+        "baselineProfiles/0/Billing_1.006-release.dm"
       ]
     }
   ],

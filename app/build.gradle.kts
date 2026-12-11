@@ -32,9 +32,9 @@ android {
     }
 }
 
-val appId = "com.impuls.billing"
+val appId = "com.kvadroks.billing"
 val vCode = 1
-val vName = "1.005"
+val vName = "1.006"
 
 android {
     namespace = appId
