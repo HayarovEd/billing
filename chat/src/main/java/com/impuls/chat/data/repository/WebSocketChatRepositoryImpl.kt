@@ -1,6 +1,5 @@
 package com.impuls.chat.data.repository
 
-import android.util.Log
 import com.impuls.chat.data.mapper.convertToChat
 import com.impuls.chat.data.remote.response.create_chat_dto.ChatDto
 import com.impuls.chat.data.remote.websocket.UpdateChatDto
@@ -71,7 +70,6 @@ internal class WebSocketChatRepositoryImpl(
                     }
                 } catch (e: Exception) {
                     if (!currentCoroutineContext().isActive) throw e
-                    Log.e("WS_CHAT", "Connection failed: ${e.message}")
                     //emit(ResultWork.Error(ChatDataError.WebSocketErrorChat.NOT_CONNECT))
                 }
                 

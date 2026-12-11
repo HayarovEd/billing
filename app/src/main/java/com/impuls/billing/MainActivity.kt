@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,8 +12,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.edurda77.download_install.model.UpdateConfig
-import com.edurda77.download_install.refresher.Refresher
+import com.kvadroks.download_install.model.UpdateConfig
+import com.kvadroks.download_install.refresher.Refresher
 import com.impuls.billing.ui.navigation.NavController
 import com.impuls.billing.ui.theme.BillingTheme
 import org.koin.android.ext.android.inject
@@ -34,7 +33,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.d("Test FCM", "onCreate: ${intent?.data}")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(
                     this,
@@ -58,7 +56,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        Log.d("Test FCM", "onNewIntent: ${intent.data}")
         setIntent(intent)
         navController?.handleDeepLink(intent)
     }

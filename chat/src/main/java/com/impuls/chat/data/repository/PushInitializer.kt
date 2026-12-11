@@ -22,20 +22,18 @@ object PushInitializer : KoinComponent {
 
     fun init(context: Context) {
         val provider = PushAvailabilityChecker.getAvailableProvider(context)
-        Log.d(TAG, "Selected push provider: $provider")
         savePushProvider(provider)
 
         when (provider) {
             PushProvider.FCM -> requestPushToken()
             PushProvider.HMS -> requestHmsToken(context)
-            PushProvider.NONE -> Log.e(TAG, "No push services available on this device")
+            PushProvider.NONE -> Unit
         }
     }
 
     private fun requestPushToken() {
         FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
             if (!task.isSuccessful) {
-                Log.w(TAG, "Fetching FCM registration token failed", task.exception)
                 return@addOnCompleteListener
             }
             val token = task.result

@@ -1,7 +1,6 @@
 package com.impuls.chat.ui.chat_screen
 
 import android.net.Uri
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -193,7 +192,6 @@ class ChatScreenViewModel(
                 action(it)
             },
             onError = {
-                Log.e("ChatScreenVM", "Auth error: $it")
                 eventChannel.send(OnMessage(it.asUiText()))
             },
         )
@@ -207,7 +205,6 @@ class ChatScreenViewModel(
             chatId = routeData.chatId
         )) {
             is ResultWork.Error -> {
-                Log.e("ChatScreenVM", "getChatById error: ${result.error}")
                 eventChannel.send(OnMessage(result.error.asUiText()))
             }
 
@@ -318,7 +315,6 @@ class ChatScreenViewModel(
             ).collect { result ->
                 when (result) {
                     is ResultWork.Error -> {
-                        Log.e("ChatScreenVM", "WS error: ${result.error}")
                         eventChannel.send(OnMessage(result.error.asUiText()))
                     }
 
@@ -359,7 +355,6 @@ class ChatScreenViewModel(
             comment = comment
         )) {
             is ResultWork.Error -> {
-                Log.e("ChatScreenVM", "rateChat error: ${result.error}")
                 eventChannel.send(OnMessage(result.error.asUiText()))
             }
 
@@ -379,7 +374,6 @@ class ChatScreenViewModel(
             messageId = messageId
         )) {
             is ResultWork.Error -> {
-                Log.e("ChatScreenVM", "markAsRead error: ${result.error}")
                 eventChannel.send(OnMessage(result.error.asUiText()))
             }
 

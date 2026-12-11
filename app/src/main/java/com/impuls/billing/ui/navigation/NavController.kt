@@ -142,13 +142,14 @@ fun NavController(
                         )
                     )
                 },
-                onNavigateToMainChat = { name, login, email, groupName ->
+                onNavigateToMainChat = { name, login, email, groupName, phone ->
                     navController.navigate(
                         NavigationChatRoute.MainRoute(
                             name = name,
                             login = login,
                             email = email,
                             operId = groupName,
+                            phone = phone
                         )
                     )
                 },
@@ -172,8 +173,7 @@ fun NavController(
         composable<NavigationRoute.HomeRoute> {
             HomeScreenRoot(
                 onNavigateToLogin = {
-                    navController.navigate(NavigationRoute.LoginRoute)
-                    // navController.popBackStack(NavigationRoute.Login, false)
+                    navController.navigateToLoginClearingBackStack()
                 },
                 onNavigateToBack = {
                     navController.navigateUp()
@@ -184,7 +184,7 @@ fun NavController(
         composable<NavigationRoute.HistoryPaymentRoute> {
             HistoryPaymentScreenRoot(
                 onNavigateToLogin = {
-                    navController.navigate(NavigationRoute.LoginRoute)
+                    navController.navigateToLoginClearingBackStack()
                 },
                 onBack = {
                     navController.navigateUp()
@@ -195,11 +195,7 @@ fun NavController(
         composable<NavigationRoute.SettingsRoute> {
             SettingsScreenRoot(
                 onNavigateToLogin = {
-                    navController.navigate(NavigationRoute.LoginRoute) {
-                        popUpTo<NavigationRoute.LoginRoute> {
-                            inclusive = true
-                        }
-                    }
+                    navController.navigateToLoginClearingBackStack()
                 },
                 onBack = {
                     navController.navigateUp()
@@ -210,11 +206,7 @@ fun NavController(
         composable<NavigationRoute.BlockingRoute> {
             BlockingScreenRoot(
                 onNavigateToLogin = {
-                    navController.navigate(NavigationRoute.LoginRoute) {
-                        popUpTo<NavigationRoute.LoginRoute> {
-                            inclusive = true
-                        }
-                    }
+                    navController.navigateToLoginClearingBackStack()
                 },
                 onBack = {
                     navController.navigateUp()
@@ -225,7 +217,7 @@ fun NavController(
         composable<NavigationRoute.PromiseRoute> {
             PromiseScreenRoot(
                 onNavigateToLogin = {
-                    navController.navigate(NavigationRoute.LoginRoute)
+                    navController.navigateToLoginClearingBackStack()
                 },
                 onBack = {
                     navController.navigateUp()
@@ -252,5 +244,14 @@ fun NavController(
                 }
             )
         }
+    }
+}
+
+private fun NavHostController.navigateToLoginClearingBackStack() {
+    navigate(NavigationRoute.LoginRoute) {
+        popUpTo(graph.id) {
+            inclusive = true
+        }
+        launchSingleTop = true
     }
 }

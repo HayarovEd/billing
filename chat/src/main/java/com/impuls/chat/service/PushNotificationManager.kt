@@ -2,7 +2,6 @@ package com.impuls.chat.service
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import com.impuls.chat.domain.repository.NotificationRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject

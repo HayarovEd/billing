@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+secrets.properties
+
+# build artifacts and local files
+/app/release/
+/hs_err_pid*.log
+/chat/hs_err_pid*.log
+/.idea/noctule.xml

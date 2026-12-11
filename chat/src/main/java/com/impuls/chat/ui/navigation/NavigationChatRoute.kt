@@ -10,6 +10,7 @@ sealed class NavigationChatRoute {
         val login:String,
         val email: String,
         val operId: Long,
+        val phone: String,
     ): NavigationChatRoute()
     @Serializable
     data class ChatRoute(

@@ -1,6 +1,7 @@
 package com.impuls.billing.data.repository
 
 import android.util.Base64
+import android.util.Log
 import com.impuls.billing.domain.model.UserData
 import com.impuls.billing.domain.repository.JwtRepository
 import org.json.JSONObject
@@ -18,7 +19,7 @@ class JwtRepositoryImpl: JwtRepository {
                 expired = jsonObject.getLong("exp")
             )
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e("JwtRepository", "Failed to decode JWT", e)
             null
         }
     }

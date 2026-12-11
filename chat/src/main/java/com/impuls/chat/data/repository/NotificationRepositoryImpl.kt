@@ -6,7 +6,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.net.toUri
 import com.impuls.chat.domain.repository.NotificationRepository
@@ -53,9 +52,7 @@ internal class NotificationRepositoryImpl(
             context,
             Class.forName("com.impuls.billing.MainActivity")
         ).apply {
-            Log.d("NotificationRepo", "Creating intent with data: ${"billing://profile/".toUri()}")
             contentData?.forEach { (key, value) ->
-                Log.e("Test FCM", "key: $key, value: $value")
                 putExtra(key, value)
             }
             // Ensure the activity is opened even if it's already running

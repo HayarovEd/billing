@@ -1,6 +1,6 @@
 package com.impuls.billing.ui.settings_screen
 
-import com.edurda77.download_install.model.LastVersionApp
+import com.kvadroks.download_install.model.LastVersionApp
 import com.impuls.billing.domain.model.ClientInfo
 import com.impuls.billing.domain.model.ClientNotices
 

@@ -1,6 +1,5 @@
 package com.impuls.chat.ui.main_screen
 
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -39,6 +38,7 @@ class MainScreenViewModel(
             login = routeData.login,
             email = routeData.email,
             operId = routeData.operId,
+            phone = routeData.phone
         )
     )
     val state = _state
@@ -56,7 +56,6 @@ class MainScreenViewModel(
                         if (themesResult && chatsResult) {
                               _state.update { it.copy(status = MainStatus.SUCCESS) }
                         } else {
-                            Log.e("TAG222", "error load data")
                             _state.update { it.copy(status = MainStatus.ERROR) }
                         }
                     }
@@ -137,7 +136,6 @@ class MainScreenViewModel(
                 operId = oi
             )) {
                 is ResultWork.Error -> {
-                    Log.e("TAG222", "getThemes: ${result.error}")
                     eventChannel.send(MainScreenEvent.OnMessage(result.error.asUiText()))
                     false
                 }
@@ -159,7 +157,6 @@ class MainScreenViewModel(
             login = _state.value.login
         )) {
             is ResultWork.Error -> {
-                Log.e("TAG222", "getUserChats: ${result.error}")
                 eventChannel.send(MainScreenEvent.OnMessage(result.error.asUiText()))
                 false
             }
@@ -205,7 +202,6 @@ class MainScreenViewModel(
                 login = _state.value.login
             )) {
                 is ResultWork.Error -> {
-                    Log.e("TAG222", "groups: ${result.error}")
                     eventChannel.send(MainScreenEvent.OnMessage(result.error.asUiText()))
                 }
                 is ResultWork.Success -> {

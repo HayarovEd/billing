@@ -1,13 +1,13 @@
 package com.impuls.billing.di
 
 import androidx.core.app.NotificationCompat
-import com.edurda77.download_install.DownloadProvider
-import com.edurda77.download_install.downloader.DownloadRepository
-import com.edurda77.download_install.installer.Installer
-import com.edurda77.download_install.model.UpdateConfig
-import com.edurda77.download_install.refresher.Refresher
-import com.edurda77.download_install.worker.CheckUpdateWorker
-import com.edurda77.download_install.worker.DownloadUpdateWorker
+import com.kvadroks.download_install.DownloadProvider
+import com.kvadroks.download_install.downloader.DownloadRepository
+import com.kvadroks.download_install.installer.Installer
+import com.kvadroks.download_install.model.UpdateConfig
+import com.kvadroks.download_install.refresher.Refresher
+import com.kvadroks.download_install.worker.CheckUpdateWorker
+import com.kvadroks.download_install.worker.DownloadUpdateWorker
 import org.koin.androidx.workmanager.dsl.worker
 import org.koin.dsl.module
 

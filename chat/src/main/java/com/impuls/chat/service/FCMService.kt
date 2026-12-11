@@ -1,6 +1,5 @@
 package com.impuls.chat.service
 
-import android.util.Log
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.impuls.chat.domain.repository.DataStoreChatRepository
@@ -33,7 +32,6 @@ class FCMService : FirebaseMessagingService(), KoinComponent {
     }
 
     override fun onRegistered(installationId: String) {
-        Log.d("FCMService", "Registered installation ID: $installationId")
     }
 
 
