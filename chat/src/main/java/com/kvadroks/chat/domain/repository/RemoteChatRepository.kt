@@ -19,6 +19,12 @@ interface RemoteChatRepository {
         token: String,
     ): ResultWork<Token, ChatDataError>
 
+    suspend fun unregisteredLogin(
+        name: String,
+        phone: String,
+        email: String,
+    ): ResultWork<Token, ChatDataError>
+
     suspend fun onRefresh(refresh: String): ResultWork<Token, ChatDataError>
     suspend fun getGroupByOperId(
         accessToken: String = "",
@@ -37,7 +43,7 @@ interface RemoteChatRepository {
 
     suspend fun getOpenChatsByUser(
         accessToken: String = "",
-        login: String,
+        login: String? = null,
     ): ResultWork<List<Chat>, ChatDataError>
 
     suspend fun sendMessage(
@@ -59,7 +65,11 @@ interface RemoteChatRepository {
         comment: String? = null
     ): ResultWork<Chat, ChatDataError>
 
-    suspend fun getChatById(accessToken: String = "", chatId: String): ResultWork<Chat, ChatDataError>
+    suspend fun getChatById(
+        accessToken: String = "",
+        chatId: String,
+        count: Int = 100
+    ): ResultWork<Chat, ChatDataError>
     suspend fun markMessageAsRead(
         accessToken: String = "",
         messageId: String

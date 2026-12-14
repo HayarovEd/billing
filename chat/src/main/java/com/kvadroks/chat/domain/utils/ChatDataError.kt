@@ -4,9 +4,12 @@ sealed interface ChatDataError : RootError {
 
     class CustomErrorChat(val message: String): ChatDataError
 
+    data class RateLimited(val retryAfterSeconds: Long? = null) : ChatDataError
+
     enum class Network: ChatDataError {
         NO_INTERNET,
         UNAUTHORIZED,
+        FORBIDDEN,
         SERVER_ERROR,
         BAD_REQUEST,
         NOT_FOUND,

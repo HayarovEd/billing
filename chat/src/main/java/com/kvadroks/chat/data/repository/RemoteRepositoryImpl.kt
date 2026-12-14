@@ -9,6 +9,7 @@ import com.kvadroks.chat.data.remote.request.CreateChatRequest
 import com.kvadroks.chat.data.remote.request.LoginFromAppRequest
 import com.kvadroks.chat.data.remote.request.MessageRequest
 import com.kvadroks.chat.data.remote.request.PushTokenRequest
+import com.kvadroks.chat.data.remote.request.UnregisteredLoginRequest
 import com.kvadroks.chat.data.remote.response.GroupDto
 import com.kvadroks.chat.data.remote.response.LoginFromAppDto
 import com.kvadroks.chat.data.remote.response.create_chat_dto.ChatDto
@@ -61,6 +62,40 @@ internal class RemoteRepositoryImpl(
         }
     }
 
+    private suspend fun <D> executeAuthorized(
+        providedToken: String,
+        request: suspend (token: String) -> HttpResponse,
+        data: suspend (HttpResponse) -> D
+    ): ResultWork<D, ChatDataError> {
+        val initialToken = getToken(providedToken)
+        val firstResult = handleResponse(
+            request = { request(initialToken) },
+            data = data
+        )
+        if (firstResult is ResultWork.Error && firstResult.error == ChatDataError.Network.UNAUTHORIZED) {
+            val refreshToken = dataStoreRepository.getStateToken()?.refresh
+            if (!refreshToken.isNullOrBlank()) {
+                when (val refreshResult = onRefresh(refreshToken)) {
+                    is ResultWork.Success -> {
+                        dataStoreRepository.saveTokens(refreshResult.data)
+                        val retryResult = handleResponse(
+                            request = { request(refreshResult.data.access) },
+                            data = data
+                        )
+                        if (retryResult is ResultWork.Error && retryResult.error == ChatDataError.Network.UNAUTHORIZED) {
+                            dataStoreRepository.removeToken()
+                        }
+                        return retryResult
+                    }
+                    is ResultWork.Error -> {
+                        dataStoreRepository.removeToken()
+                    }
+                }
+            }
+        }
+        return firstResult
+    }
+
     override suspend fun onLoginFromApp(
         name: String,
         username: String,
@@ -96,11 +131,42 @@ internal class RemoteRepositoryImpl(
         }
     }
 
+    override suspend fun unregisteredLogin(
+        name: String,
+        phone: String,
+        email: String
+    ): ResultWork<Token, ChatDataError> {
+        return withContext(Dispatchers.IO) {
+            handleResponse(
+                request = {
+                    client.post("${BASE_CHAT_URL}auth/unregistered-login") {
+                        contentType(ContentType.Application.Json)
+                        setBody(
+                            UnregisteredLoginRequest(
+                                name = name,
+                                phone = phone,
+                                email = email
+                            )
+                        )
+                    }
+                },
+                data = {
+                    val refresh = extractRefreshTokenFromResponse(it)
+                    val body = it.body<LoginFromAppDto>()
+                    Token(
+                        access = body.token,
+                        refresh = refresh ?: ""
+                    )
+                }
+            )
+        }
+    }
+
     override suspend fun onRefresh(refresh: String): ResultWork<Token, ChatDataError> {
         return withContext(Dispatchers.IO) {
             handleResponse(
                 request = {
-                    client.post("${BASE_CHAT_URL}refresh") {
+                    client.post("${BASE_CHAT_URL}auth/refresh") {
                         contentType(ContentType.Application.Json)
                         cookie("refreshToken", refresh)
                     }
@@ -121,14 +187,14 @@ internal class RemoteRepositoryImpl(
         accessToken: String,
         operId: Long,
     ): ResultWork<Group, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.get("${BASE_CHAT_URL}groups/oper") {
                         contentType(ContentType.Application.Json)
                         parameter("oper_id", operId)
-                        bearerAuth(token)
+                        if (token.isNotEmpty()) bearerAuth(token)
                     }
                 },
                 data = {
@@ -154,7 +220,9 @@ internal class RemoteRepositoryImpl(
                     client.post("${BASE_CHAT_URL}chats") {
                         contentType(ContentType.Application.Json)
                         parameter("groupId", groupId)
-                        bearerAuth(token)
+                        if (token.isNotEmpty()) {
+                            bearerAuth(token)
+                        }
                         setBody(
                             CreateChatRequest(
                                 name = name,
@@ -175,16 +243,18 @@ internal class RemoteRepositoryImpl(
 
     override suspend fun getOpenChatsByUser(
         accessToken: String,
-        login: String,
+        login: String?,
     ): ResultWork<List<Chat>, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.get("${BASE_CHAT_URL}chats/user_chats") {
                         contentType(ContentType.Application.Json)
-                        parameter("login", login)
-                        bearerAuth(token)
+                        if (!login.isNullOrBlank()) {
+                            parameter("login", login)
+                        }
+                        if (token.isNotEmpty()) bearerAuth(token)
                     }
                 },
                 data = {
@@ -198,15 +268,17 @@ internal class RemoteRepositoryImpl(
 
     override suspend fun getChatById(
         accessToken: String,
-        chatId: String
+        chatId: String,
+        count: Int
     ): ResultWork<Chat, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.get("${BASE_CHAT_URL}chats/$chatId") {
                         contentType(ContentType.Application.Json)
-                        bearerAuth(token)
+                        parameter("count", count)
+                        if (token.isNotEmpty()) bearerAuth(token)
                     }
                 },
                 data = {
@@ -222,10 +294,10 @@ internal class RemoteRepositoryImpl(
         chatId: String,
         files: List<File>?
     ): ResultWork<Unit, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.submitFormWithBinaryData(
                         url = "${BASE_CHAT_URL}chats/$chatId/message/client",
                         formData = formData {
@@ -258,7 +330,7 @@ internal class RemoteRepositoryImpl(
                             }
                         }
                     ) {
-                        bearerAuth(token)
+                        if (token.isNotEmpty()) bearerAuth(token)
                     }
                 },
                 data = {}
@@ -270,13 +342,13 @@ internal class RemoteRepositoryImpl(
         accessToken: String,
         chatId: String
     ): ResultWork<Unit, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.post("${BASE_CHAT_URL}chats/$chatId/close") {
                         contentType(ContentType.Application.Json)
-                        bearerAuth(token)
+                        if (token.isNotEmpty()) bearerAuth(token)
                     }
                 },
                 data = {}
@@ -290,10 +362,10 @@ internal class RemoteRepositoryImpl(
         rating: Int,
         comment: String?
     ): ResultWork<Chat, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.post("${BASE_CHAT_URL}chats/$chatId/rate") {
                         contentType(ContentType.Application.Json)
                         if (token.isNotEmpty()) {
@@ -318,13 +390,13 @@ internal class RemoteRepositoryImpl(
         accessToken: String,
         messageId: String
     ): ResultWork<Unit, ChatDataError> {
-        val token = getToken(accessToken)
         return withContext(Dispatchers.IO) {
-            handleResponse(
-                request = {
+            executeAuthorized(
+                providedToken = accessToken,
+                request = { token ->
                     client.post("${BASE_CHAT_URL}messages/$messageId/read") {
                         contentType(ContentType.Application.Json)
-                        bearerAuth(token)
+                        if (token.isNotEmpty()) bearerAuth(token)
                     }
                 },
                 data = {}

@@ -25,6 +25,14 @@ internal fun ChatDataError.asUiText(): UiText {
             R.string.error_autorization
         )
 
+        ChatDataError.Network.FORBIDDEN -> StringResource(
+            R.string.chat_access_denied
+        )
+
+        is ChatDataError.RateLimited -> StringResource(
+            R.string.too_many_requests
+        )
+
         ChatDataError.Network.BAD_REQUEST -> {
             StringResource(
                 R.string.not_unique_id
