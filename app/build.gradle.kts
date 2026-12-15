@@ -15,22 +15,6 @@ val localProperties = Properties().apply {
 fun prop(key: String, default: String = ""): String =
     localProperties.getProperty(key) ?: System.getenv(key.uppercase().replace('.', '_')) ?: default
 
-android {
-    // ... существующее ...
-    defaultConfig {
-        // ... существующее ...
-        buildConfigField("String", "BASE_URL", "\"${prop("billing.api.base.url")}\"")
-        buildConfigField("String", "BASE_PAYMENT_URL", "\"${prop("billing.payment.base.url")}\"")
-        buildConfigField("String", "CKASSA_PERSONALIZATION_URL", "\"${prop("billing.ckassa.personalization.url")}\"")
-        buildConfigField("String", "PROVIDER_NPO_CODIT", "\"${prop("billing.provider.npo.codit")}\"")
-        buildConfigField("String", "PROVIDER_EMNET", "\"${prop("billing.provider.emnet")}\"")
-        buildConfigField("String", "PROVIDER_PTK", "\"${prop("billing.provider.ptk")}\"")
-    }
-    buildFeatures {
-        compose = true
-        buildConfig = true
-    }
-}
 
 val appId = "com.kvadroks.billing"
 val vCode = 1
@@ -69,8 +53,17 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    defaultConfig {
+        buildConfigField("String", "BASE_URL", "\"${prop("billing.api.base.url")}\"")
+        buildConfigField("String", "BASE_PAYMENT_URL", "\"${prop("billing.payment.base.url")}\"")
+        buildConfigField("String", "CKASSA_PERSONALIZATION_URL", "\"${prop("billing.ckassa.personalization.url")}\"")
+        buildConfigField("String", "PROVIDER_NPO_CODIT", "\"${prop("billing.provider.npo.codit")}\"")
+        buildConfigField("String", "PROVIDER_EMNET", "\"${prop("billing.provider.emnet")}\"")
+        buildConfigField("String", "PROVIDER_PTK", "\"${prop("billing.provider.ptk")}\"")
+    }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
